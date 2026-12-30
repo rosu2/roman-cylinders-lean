@@ -1,0 +1,265 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdftitle={Roman domination of cylinders of circumferences 14 and 16},pdfauthor={Takashi Yamashita}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\G}{\gamma_{\mathrm R}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\rho}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\blank}{\varnothing}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{2em}
+\pagestyle{myheadings}
+\markboth{Roman domination of cylinders}{\small T. Yamashita\qquad Roman domination of cylinders \hfill\quad}
+\begin{document}
+\begin{center}
+{\Large\bfseries Roman domination of cylinders\\[4pt] of circumferences 14 and 16\par}
+\vspace{8pt}
+{\large Takashi Yamashita}\\[3pt]
+{\small Final manuscript \quad 29 December 2026}
+\end{center}
+\begin{abstract}
+We determine the Roman domination number of the Cartesian product of a path of arbitrary positive order with a cycle of order 14 or 16. For circumference 14 the answer is linear apart from one exception. For circumference 16 the answer increases by 20 every three rows from height six onward. We prove the upper bounds by explicit row constructions. For the lower bounds we give a finite certificate criterion that requires only a one-sided comparison of two layers of potentials. A local exchange removes redundant vertices labelled 2, and a one-coordinate inequality eliminates a minimization over predecessor rows. Two Lean 4 developments verify the certificates and prove attainment and optimality for every positive height.
+\end{abstract}
+
+\section{The two formulas}
+Write $G_{m,n}=P_m\square C_n$. Its vertices are $(i,j)$ with $1\le i\le m$ and $j\in\Z/n\Z$. Horizontal edges join consecutive residues and vertical edges join consecutive rows in the same column. There is no vertical wrap. A Roman dominating function assigns a value in $\{0,1,2\}$ to each vertex so that every vertex assigned 0 has a neighbour assigned 2. Its weight is the sum of its values. Let $\G$ denote the minimum weight.
+
+\begin{theorem}\label{main}
+For every integer $m\ge1$, we have $\G(G_{m,n})=F_n(m)$ for $n=14,16$, where
+\[
+ F_{14}(m)=\begin{cases}15&m=2,\\6m+4&m\ne2,\end{cases}
+\quad
+ F_{16}(m)=\begin{cases}
+ 11,16,24,32,39 & m=1,2,3,4,5\ \text{respectively},\\
+ \lceil 20m/3\rceil+6 & m\ge6.
+ \end{cases}
+\]
+\end{theorem}
+
+The distinction between the two dimensions matters. For example, the theorem gives $\G(G_{15,14})=94$, whereas $\G(G_{14,15})=90$ by the multiple-of-five case of \cite{gpu}. The general lower bound of \cite{gpu} gives only 90 for the former graph.
+
+The key to the proof is that a lower bound can be restarted. Suppose that after nine rows every potential for circumference 16 is at least the corresponding six-row potential plus 20. We can then pay for three rows and continue from the six-row layer, regardless of the remaining height. The precise statement in Section~\ref{cert} also accounts for the two open ends. The upper construction reaches the same increment independently. Throughout, the path order $m$ counts vertices, so a single cycle is included.
+\par\medskip
+\begingroup\small
+\noindent\textbf{AI contributions.} Takashi Yamashita directed the research and selected the problems and verification goals. AI systems carried out substantial mathematical and computational work. Dot and its AI collaborators derived the two formulas through finite computations, developed supporting proof arguments and formalized preliminary lemmas in Lean. Codex completed the two Lean formalizations, ran the proof checks, wrote verification scripts and drafted the manuscript. Dot separately reviewed the mathematics and its correspondence with Lean and checked the upper constructions, without rerunning the full Lean builds.
+\par\endgroup
+\newpage
+\section{The row model and a reduction}
+For a set $T$ of vertices let $N[T]$ be its closed neighbourhood. Fix the vertices labelled 2 to be exactly $T$. Every vertex outside $N[T]$ must receive 1. Giving all the remaining vertices outside $T$ the label 0 is feasible. Consequently
+\begin{equation}\label{normal}
+ \G(G)=\min_{T\subseteq V(G)}\left(2|T|+|V(G)\setminus N[T]|\right).
+\end{equation}
+This is the set formulation underlying the differential identity of \cite{diff}.
+
+Identify row $i$ of $T$ with a subset $b_i$ of $J=\Z/n\Z$, and set $b_0=b_{m+1}=\blank$. For a row $b$, put
+\[
+ K(b)=J\setminus\bigl(b\cup(b-1)\cup(b+1)\bigr),\qquad
+ w(a,b,c)=2|b|+|K(b)\setminus(a\cup c)|.
+\]
+Only columns in $K(b)$ need vertical help. Thus the cost in \eqref{normal} is
+\begin{equation}\label{sum}
+ W(b_1,\dots,b_m)=\sum_{i=1}^{m} w(b_{i-1},b_i,b_{i+1}).
+\end{equation}
+We use the convention $\R_g b=\{j:j+g\in b\}$. Applying the same rotation to all three rows preserves $w$.
+
+Call $b$ \emph{reduced} if no proper subset has the same $K$. The empty row is reduced. Each row $b$ has a reduced subset $b'$ with $K(b')=K(b)$, by taking a smallest subset with this property.
+
+\begin{lemma}\label{thin}
+The minimum of \eqref{sum} is unchanged if every row is required to be reduced.
+\end{lemma}
+\begin{proof}
+Choose such a subset $b_i'$ independently in each row. Put $d_i=|b_i|-|b_i'|$ with $d_0=d_{m+1}=0$. In row $i$ the horizontal requirement stays fixed. A new uncovered column must have lost a vertex of the preceding or following row. Hence
+\[
+ w(b'_{i-1},b'_i,b'_{i+1})-w(b_{i-1},b_i,b_{i+1})
+ \le d_{i-1}-2d_i+d_{i+1}.
+\]
+The right side sums to $-d_1-d_m\le0$, including the case $m=1$. Since the restricted choices form a subset of all choices, the minima agree.
+\end{proof}
+
+This argument allows several rows to shrink at once. In the formal proof the same accounting is carried along each suffix, leaving two boundary terms until the induction reaches the empty row. The transition certificate can therefore ignore nonreduced current and next rows without assuming that every optimum is reduced.
+
+\paragraph{Example.}
+On 14 columns, put $b=\{0,5,10\}$. Then $K(b)=\{2,3,7,8,12\}$. The two adjacent rows $\R_{-2}b$ and $\R_2 b$ cover, respectively, $\{2,7,12\}$ and $\{3,8,12\}$ within $K(b)$. Column 12 receives help twice, while each of the other four columns receives help once. This explains why removing either neighbour at an open end costs exactly two units.
+
+\newpage
+\section{Constructions attaining the bounds}\label{upper}
+Encode $b$ by $\sum_{j\in b}2^j$, with residues numbered from zero. All rows below specify the vertices labelled 2. Equation~\eqref{normal} supplies the other labels.
+
+\paragraph{Circumference 14.}
+For heights one and two take the lists $(585)$ and $(4369,1092)$, of costs 10 and 15. For $m\ge3$ put $h=\{0,5,10\}$ and $b_i=\R_{2(i-1)}h$. The gaps around $h$ have lengths $5,5,4$. In each gap of length five the two internal columns left by horizontal coverage are covered from opposite rows. In the gap of length four the single remaining column is covered from either row. Each end row therefore costs 8, and each internal row costs 6. The total is $6m+4$.
+
+\paragraph{Circumference 16.}
+The following starting lists have weights obtained by direct substitution in \eqref{sum}. The companion script \code{check\_rows.py} reads the starting lists from the Lean sources and independently evaluates the row costs and increments using integer masks.
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}rrl@{}}
+\toprule
+$m$ & $W$ & Row codes in path order\\\midrule
+1 & 11 & 4681 \\
+2 & 16 & 17476, 4369 \\
+3 & 24 & 4369, 17476, 4369 \\
+4 & 32 & 8722, 34880, 8460, 1057 \\
+5 & 39 & 17448, 4226, 33296, 10308, 273 \\
+6 & 46 & 4385, 17416, 4226, 33296, 10308, 273 \\
+7 & 53 & 17476, 4353, 17448, 4226, 33296, 10308, 273 \\
+8 & 60 & 33296, 10308, 257, 17448, 4226, 33296, 10308, 273 \\
+9 & 66 & 10306, 33296, 4228, 1057, 24840, 2114, 33296, 12420, 1057 \\
+10 & 73 & 17448, 4226, 33296, 10308, 257, 17448, 4226, 33296, 10308, 273 \\
+11 & 80 & 4385, 17416, 4226, 33296, 10308, 257, 17448, 4226, 33296, 10308, 273 \\
+13 & 93 & 17441, 4228, 33296, 2114, 24840, 1057, 4228, 49680, 2114, 8456, 1057, 20612, 529 \\
+14 & 100 & 20744, 1057, 8324, 33296, 6210, 16648, 1057, 12420, 33296, 2114, 8456, 1057, 20612, 529 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For starting heights $9,13,14$ use rotations $g=1,15,15$, respectively. Write each starting list as $(u,v,a,b,L)$, where $L$ is the remaining list and $c$ is its first row. Define $L_0=L$ and, with rotation applied to each row of a list,
+\[
+ L_{s+1}=(c,\R_g a,\R_g b)\mathbin{\|}\R_g L_s ,
+\]
+where $\|$ denotes concatenation. In each case direct calculation gives
+\[
+ \bigl(w(a,b,c),\,w(b,c,\R_g a),\,w(c,\R_g a,\R_g b)\bigr)=(6,8,6).
+\]
+The costs through row $a$ do not change. After these three contributions the remaining cost begins with the rotated pair $(\R_g a,\R_g b)$ and is exactly the old cost from row $b$ onward. The zero sentinel is fixed by rotation. Thus the list $(u,v,a,b,L_s)$ adds $3s$ rows and $20s$ units of weight. Height 12 follows from 9, and all greater heights follow by residue class. This proves both upper bounds.
+
+\newpage
+\section{A finite lower-bound certificate}\label{cert}
+Write $0$ for the empty row in subscripts and function arguments. A state $(a,b)$ records the preceding and current rows, just before charging $b$. We use nonnegative integer potentials $P_i(a,b)$ on pairs of reduced rows, with $0\le i\le L$.
+
+\begin{proposition}\label{reset}
+Fix $0<s<L$, let $p=L-s$, and let $F$ be a function on positive integers with
+\[
+ F(t+p)=F(t)+d\qquad(t\ge s+1).
+\]
+Suppose the following inequalities hold for every reduced $a,b,c$ in the indicated ranges:
+\begin{align}
+ P_0(0,b)&\le0, \label{start}\\
+ P_{i+1}(b,c)&\le P_i(a,b)+w(a,b,c) &&(0\le i<L),\label{step}\\
+ P_i(a,0)&\ge F(i) &&(1\le i\le L),\label{end}\\
+ P_L(a,b)&\ge P_s(a,b)+d. \label{jump}
+\end{align}
+Then $\G(G_{m,n})\ge F(m)$ for every $m\ge1$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{thin} fix a reduced list. Start at $(0,b_1)$ in layer zero with an accumulator $A=0$. After $t$ rows the invariant is that their total cost is at least $A+P_i(b_t,b_{t+1})$. Initially this follows from \eqref{start}. Each application of \eqref{step} advances the layer by one. Whenever layer $L$ is reached with a row still to be processed, replace $L$ by $s$ and add $d$ to $A$. Inequality~\eqref{jump} preserves the invariant. A transition always charges exactly one physical row.
+
+After the final transition the state is $(b_m,0)$. If there have been $r$ resets, then $m=i+rp$, $A=rd$, and $1\le i\le L$. If $r>0$, at least one row followed the last reset, so $i\ge s+1$. By \eqref{end} the cost is at least $rd+F(i)=F(m)$.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{@{}crrrrl@{}}
+\toprule
+$n$ & $s$ & $L$ & $p$ & $d$ & Required identity\\\midrule
+14 & 5 & 10 & 5 & 30 & $F_{14}(t+5)=F_{14}(t)+30$ for $t\ge6$\\
+16 & 6 & 9 & 3 & 20 & $F_{16}(t+3)=F_{16}(t)+20$ for $t\ge7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both identities follow from the stated formulas. The five-row reset for circumference 14 is a property of this certificate. It makes no claim of a least period. In particular, the exceptional height two is handled before any reset.
+
+\newpage
+\section{Checking the finite inequalities}\label{checks}
+We explain how the accompanying tables certify \eqref{start}--\eqref{jump}. Choose as representative $\bar b$ the rotation of $b$ with least row code. For representative $b$, the table $D_i(b,X)$ is indexed by subsets $X\subseteq K(b)$. Define
+\[
+ P_i(a,b)=\min_{g:\,\R_g b=\bar b}
+ D_i\bigl(\bar b,(\R_g a)\cap K(\bar b)\bigr).
+\]
+The minimum includes ties. Thus $P_i$ is invariant under simultaneous rotation even if the table has no symmetry under the stabilizer of $\bar b$. Rotating the two rows independently could change the cost.
+
+For representative $b$ write $K=K(b)$ and $D_i^*(U)=D_i(b,K\setminus U)$. Here $U$ is the set of columns still needing help. The dependence on $b$ in $D_i^*$ and $f$ is suppressed.
+\begin{lemma}\label{slope}
+For each $i<L$ and reduced representative $b$, suppose there is a function $f$ on subsets of $K$ satisfying
+\begin{align}
+ f(U)&\le D_i^*(U), \label{minor}\\
+ f(U\cup\{j\})&\le f(U)\le f(U\cup\{j\})+1 &&(j\in K\setminus U),\label{slopeeq}\\
+ P_{i+1}(b,c)&\le2|b|+f(c\cap K) &&(c\text{ reduced}).\label{pair}
+\end{align}
+Then \eqref{step} holds for all reduced triples.
+\end{lemma}
+\begin{proof}
+First take $b$ representative. Put $U=K\setminus a$ and $Y=c\cap K$. Adding the elements of $Y\setminus U$ to $U$ costs nothing in the upper estimate for $f$. Removing the elements of $U\setminus Y$ then costs at most one each. Thus
+\[
+ f(Y)\le f(U)+|U\setminus Y|\le D_i(b,a\cap K)+|K\setminus(a\cup c)|.
+\]
+Use \eqref{pair}. For general $b$ choose a rotation attaining the minimum in $P_i(a,b)$ and apply the preceding estimate to the entire rotated triple. The left side and $w$ are unchanged.
+\end{proof}
+
+For circumference 16 take $f=D_i^*$ throughout. For circumference 14 use the same choice except at $i=0$, where $D_0(b,\blank)=0$, all other entries are 94, and $f(U)=|K\setminus U|$. This satisfies \eqref{minor} and \eqref{slopeeq} even at $U=K$. In both cases the pair comparison is independent of $a$. The numerical test may exhibit a single admissible rotation on the left of \eqref{pair}, since the minimum cannot exceed that entry.
+
+\newpage
+\section{Formal verification and completion of the proof}
+\begin{lemma}[Finite certificate]\label{finite}
+The potential tables supplied with this paper satisfy \eqref{start}--\eqref{jump} for the parameters in Section~\ref{cert}.
+\end{lemma}
+\begin{proof}[Computer-assisted proof]
+In each development the row words and admissible representatives are covered by finite checked lists. The index of $X$ packs its bits in increasing order of positions in $K(b)$. The local tests of \code{Single} implement Lemma~\ref{slope}. Pair comparisons and rotation witnesses establish \eqref{pair}. The transfer from representatives to arbitrary reduced rows is proved in \code{ThinLink}. The table tests give \eqref{start}. For \eqref{end}, it suffices to check $P_i(0,0)\ge F_n(i)$. At current row zero, an empty predecessor leaves every column pending. The local tests verify \eqref{slopeeq} for $D_i^*$ at the empty row for every $1\le i\le L$, including the final layer $i=L$ beyond the transition range of Lemma~\ref{slope}. Removing pending columns therefore cannot decrease the entry. This holds for every admissible rotation, hence also for the minimum. The reset tests compare the entries at the same index in layers $s,L$. Taking minima over the same rotations preserves the inequality.
+
+For circumference 14 the proof reuses a certificate for height 15. It verifies more transitions than needed here. Only the first ten steps and their terminal bounds enter the reset argument. For circumference 16 the pair tests cover $355\cdot5563=1\,974\,865$ ordered row pairs across nine transition layers. Packed comparisons are justified by digit lemmas in \code{Guard}, including the extraction of a single inequality from a successful comparison. The entries are explicit data in the proof. No hypothesis about a program having generated optimal potentials occurs in the conclusion.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply Proposition~\ref{reset} with Lemma~\ref{finite} for the two lower bounds. Section~\ref{upper} supplies legal functions at both bounds.
+\end{proof}
+
+\paragraph{Verification map.}
+Proposition~\ref{reset} is stated in general form. The Lean projects prove its two instances by suffix induction. The predicate \code{Exact} combines attainment and a lower bound for every legal function. It is defined in \code{C14Link.lean} and \code{C16Final.lean}. In filenames below, $n$ stands for 14 or 16.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical step & Lean module or declaration\\\midrule
+Labels and row costs & \code{RomanNormalize}, \code{RomanCylinder}\\
+Reduction & \code{Thin.exists\_good}, \code{Thin.weight}\\
+Attainment & \code{C}$n$\code{Upper.lean}\\
+Representative and local tests & \code{ThinLink}, \code{Single}, \code{Coverage}\\
+Reset and suffix induction & \code{C}$n$\code{Cycle.lean}, \code{C}$n$\code{Induction.lean}\\
+Assembly & \code{C}$n$\code{Bridge.lean}, \code{C}$n$\code{Final.lean}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The final declarations are \code{C14.allLengths} and \code{C16.allLengths}. The archived runs compiled and replayed 364 and 575 modules, respectively, with Lean 4.36.0 and \code{leanchecker}. The reported axiom dependencies are \code{propext}, \code{Classical.choice} and \code{Quot.sound}. Neither development requires Mathlib.
+
+\paragraph{Reproduction.}
+Run \code{python3 replay.py 14 --build replay14} and similarly for 16 with a distinct new directory. The wrapper checks source digests and the Lean release before invoking the archived scripts. See the supplement for details.
+
+\newpage
+\section{Relation to earlier results}
+Pavli\v{c} and \v{Z}erovnik \cite[Sections 5.2--5.3]{pz} give formulas for cylinders of fixed circumference up to eight and for fixed path orders two through six. Mart\'inez, Garz\'on and Puertas \cite[Sections IV--V]{gpu} determine the values for path orders seven through nine and prove the lower bound $\lceil 2(m+1)n/5\rceil$ for $m,n\ge10$, with equality when $5\mid n$. Together with the cycle case, these results recover the following initial segments of Theorem~\ref{main}.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+$m$&1&2&3&4&5&6&7&8&9\\\midrule
+$F_{14}$&10&15&22&28&34&40&46&52&58\\
+$F_{16}$&11&16&24&32&39&46&53&60&66\\\bottomrule
+\end{tabular}
+\end{center}
+For $m\ge10$ the unrounded lower bound in \cite{gpu} falls short by $(2m-8)/5$ for circumference 14 and by at least $(4m-6)/15$ for circumference 16. Both gaps exceed one.
+
+A related construction of Brezovnik and \v{Z}erovnik \cite[Theorem 7]{bz} concerns $[k]$-Roman domination for $k\ge2$. Formally setting $k=1$ in their residue-four bound gives $6m+4$ at circumference 14, outside the stated range. The gap argument of Section~\ref{upper} explains the resemblance. On a cycle of length $5t-1$ with $t\ge2$, take $t$ centres at spacing five except for one gap of four, and shift by two per row. Each end needs $t-1$ additional labels 1, giving weight $2tm+2(t-1)$ for heights at least two. This gives no matching lower bound by itself.
+
+The transfer approach and the propagation of additive periods have antecedents in \cite{pz,rt,gpu}. Our use of a one-sided reset isolates the part needed for optimality. It suffices to check explicit inequalities, even if some stored values underestimate the corresponding minimum costs. The result concerns these two circumferences. It does not assert a uniform period or a closed formula for all cylinders.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{diff} S. Bermudo, H. Fernau and J. M. Sigarreta.
+\href{https://pefmath.etf.bg.ac.rs/accepted/1928-Bermudo_nnv.pdf}{The differential and the Roman domination number of a graph}.
+\emph{Appl. Anal. Discrete Math.} 8 (2014), Theorem~1.
+\bibitem{bz} S. Brezovnik and J. \v{Z}erovnik.
+Upper bounds for double Roman domination and $[k]$-Roman domination of cylindrical graphs $C_m\square P_n$.
+\href{https://arxiv.org/abs/2604.12029}{arXiv:2604.12029} (2026).
+\bibitem{gpu} J. A. Mart\'inez, E. M. Garz\'on and M. L. Puertas.
+Powers of large matrices on GPU platforms to compute the Roman domination number of cylindrical graphs.
+\emph{IEEE Access} (2021). \href{https://doi.org/10.1109/ACCESS.2021.3058738}{doi:10.1109/ACCESS.2021.3058738}.
+\bibitem{pz} P. Pavli\v{c} and J. \v{Z}erovnik.
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v19i3p19/pdf/}{Roman domination number of the Cartesian products of paths and cycles}.
+\emph{Electron. J. Combin.} 19(3) (2012), P19.
+\bibitem{rt} M. Rao and A. Talon.
+\href{https://arxiv.org/abs/1810.12896}{The 2-domination and Roman domination numbers of grid graphs}.
+\emph{Discrete Math. Theor. Comput. Sci.} 21(1) (2019), article 9.
+\end{thebibliography}
+\endgroup
+\end{document}

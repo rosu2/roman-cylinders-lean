@@ -1,0 +1,9 @@
+/build*/
+__pycache__/
+*.olean*
+*.ilean
+*.trace
+*.pass
+*.log
+._*
+.DS_Store
