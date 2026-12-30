@@ -2,6 +2,8 @@
 
 **Takashi Yamashita** · Lean 4.36.0 · [Paper (PDF)](paper/Roman-Cylinders.pdf) · [LaTeX](paper/Roman-Cylinders.tex)
 
+**Zenodo DOI (v1)** · [10.5281/zenodo.25782368](https://doi.org/10.5281/zenodo.25782368)
+
 Let a cylinder have m rows of n vertices each. Each row wraps horizontally.
 The path of rows has open ends. Assign 0, 1 or 2 to each vertex so that
 every vertex labeled 0 has a neighbor labeled 2. Minimize the sum of labels.
