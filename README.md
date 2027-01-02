@@ -4,6 +4,13 @@
 
 **Zenodo DOI (v1)** · [10.5281/zenodo.25782368](https://doi.org/10.5281/zenodo.25782368)
 
+**[Addendum to Section 7](paper/addendum/Addendum.pdf)** · [LaTeX](paper/addendum/Addendum.tex) · [Addendum DOI 10.5281/zenodo.25896498](https://doi.org/10.5281/zenodo.25896498)
+
+[Kushnir’s release 1.0.0](https://gitlab.com/kushnir-proofs/grid-optimization-proofs/-/releases/1.0.0)
+and earlier short-path results together recover every circumference-14 value.
+For circumference 16, our theorem proves the fixed-width case of the
+residue-one conjecture. The original paper and Lean proofs are unchanged.
+
 Let a cylinder have m rows of n vertices each. Each row wraps horizontally.
 The path of rows has open ends. Assign 0, 1 or 2 to each vertex so that
 every vertex labeled 0 has a neighbor labeled 2. Minimize the sum of labels.

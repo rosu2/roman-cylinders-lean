@@ -1,0 +1,1 @@
+© 2027 Takashi Yamashita. The original text of Addendum.pdf and Addendum.tex is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Third-party material, including fonts and linked resources, retains its own terms.

@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{hidelinks,pdfauthor={Takashi Yamashita},pdftitle={Addendum to Roman domination of cylinders of circumferences 14 and 16}}
+\newcommand{\G}{\gamma_{\mathrm R}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\pagestyle{empty}
+\begin{document}
+{\small\textsf{SUPPLEMENT TO SECTION 7 \hfill 2 JANUARY 2027}}\par
+\hrule
+\vspace{10pt}
+{\Large\bfseries Addendum to {Roman domination of cylinders\\[3pt] of circumferences 14 and 16}}\par
+Takashi Yamashita \hfill Original article: \href{https://doi.org/10.5281/zenodo.25782368}{doi:10.5281/zenodo.25782368}\par
+This note supplements Section~7. The statements and proofs are unchanged.
+The Lean theorems \texttt{C14.allLengths} and \texttt{C16.allLengths} establish both attainment and optimality.
+\paragraph{Comparison with Kushnir.}
+We compare Theorem~1 of the original article with the manuscript distributed under the GitLab name
+Kushnir~\cite{kushnir}. Both works use $m$ for the path order and $n$ for
+the circumference of $P_m\square C_n$.
+
+\textit{Circumference 14.}
+For $n\equiv4\pmod5$ and $n\ge9$, Theorem~1 of~\cite{kushnir}
+gives equality for $m\ge8$. At $n=14$ this yields
+\[
+ \G(P_m\square C_{14})=\frac{30(m+1)}5-2=6m+4.
+\]
+The cycle case covers $m=1$. Pavli\v{c} and \v{Z}erovnik~\cite[Section 5.3]{pz}
+cover $2\le m\le6$, including the exceptional value 15 at $m=2$.
+Mart\'inez, Garz\'on and Puertas~\cite[Section IV]{gpu} cover $7\le m\le9$.
+Together these results recover every value in our circumference-14 formula.
+
+\textit{Circumference 16.}
+For $n\equiv1\pmod5$ and $n\ge11$, Theorem~1 of~\cite{kushnir}
+gives an upper bound for $m\ge9$ and the exact asymptotic slope.
+The conjecture following that theorem predicts equality for every $m\ge10$.
+At $n=16$ the proposed value is
+\[
+ \left\lceil\frac{(6\cdot16+4)(m+1)-10}{15}\right\rceil
+ =\left\lceil\frac{20m}{3}\right\rceil+6.
+\]
+The theorem records equality at $m=9,12,15$. For $n=16$ the benchmark
+table in~\cite{kushnir} lists solutions for $10\le m\le24$. The field
+\texttt{proved\_optimal} is \texttt{True} for $10\le m\le15$ and \texttt{False} for $16\le m\le24$.
+Theorem~1 of the original article proves equality for every $m\ge6$, supplying in particular
+the matching lower bound for all $m\ge16$.
+
+\textit{Scope of the contribution.}
+Our result for circumference 16 establishes the fixed-width case $n=16$ of
+Kushnir's conjecture for the residue class $n\equiv1\pmod5$.
+We also provide independent Lean~4 formalizations of the exact formulas for
+circumferences 14 and 16 for every positive path order.
+The conjecture at other circumferences lies outside the scope of our result.
+
+We have not rerun the certificate checks in release~1.0.0 of~\cite{kushnir}.
+We make no claim of priority for the formulas or the formalizations.
+\par
+{\small\textit{AI contributions and review.} AI assistants helped identify the overlap, compare the statements and prepare this note. Independent human verification, including by the author, remains to be done. Comments and corrections are welcome.\par}
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{gpu} J. A. Mart\'inez, E. M. Garz\'on and M. L. Puertas.
+Powers of large matrices on GPU platforms to compute the Roman domination number of cylindrical graphs.
+\emph{IEEE Access} (2021). \href{https://doi.org/10.1109/ACCESS.2021.3058738}{doi:10.1109/ACCESS.2021.3058738}.
+\bibitem{pz} P. Pavli\v{c} and J. \v{Z}erovnik.
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v19i3p19/pdf/}{Roman domination number of the Cartesian products of paths and cycles}.
+\emph{Electron. J. Combin.} 19(3) (2012), P19.
+\bibitem{kushnir}
+\emph{Roman domination on cylinders: Exact growth and residue-class formulas}.
+Manuscript with no named author, distributed by Kushnir on GitLab,
+\href{https://gitlab.com/kushnir-proofs/grid-optimization-proofs/-/releases/1.0.0}{release~1.0.0}.
+\href{https://gitlab.com/kushnir-proofs/grid-optimization-proofs/-/blob/87dd2259f44d802b8805ad7819a77d591e472d0a/papers/roman-domination/Roman_Domination.tex}{Manuscript}
+and \href{https://gitlab.com/kushnir-proofs/grid-optimization-proofs/-/blob/87dd2259f44d802b8805ad7819a77d591e472d0a/papers/roman-domination/Roman_Domination_Supplement/roman_cylinder_results.csv}{benchmark table},
+commit \texttt{87dd2259f44d802b8805ad7819a77d591e472d0a}.
+GitLab dates the release to 20 December 2026 (UTC). The date of first public access has not been independently verified.
+\end{thebibliography}
+\endgroup
+\vfill\hrule\smallskip
+{\footnotesize Takashi Yamashita \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}
+\hfill \href{https://github.com/rosu2/roman-cylinders-lean}{Lean sources on GitHub}}
+\end{document}
