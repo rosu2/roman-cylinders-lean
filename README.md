@@ -4,6 +4,8 @@
 
 **Zenodo DOI (v1)** · [10.5281/zenodo.25782368](https://doi.org/10.5281/zenodo.25782368)
 
+**Companion paper · Circumferences 9 and 13** · [GitHub](https://github.com/rosu2/roman-cylinders-9-13-lean) · [Zenodo DOI 10.5281/zenodo.25894826](https://doi.org/10.5281/zenodo.25894826)
+
 **[Addendum to Section 7](paper/addendum/Addendum.pdf)** · [LaTeX](paper/addendum/Addendum.tex) · [Addendum DOI 10.5281/zenodo.25896498](https://doi.org/10.5281/zenodo.25896498)
 
 [Kushnir’s release 1.0.0](https://gitlab.com/kushnir-proofs/grid-optimization-proofs/-/releases/1.0.0)
